@@ -3,6 +3,8 @@
 #include <cmath>
 #include <vector>
 #include <algorithm>
+#include <map>
+#include <unordered_map>
 using namespace std;
 
 // int chnagevalueX(int x)
@@ -1035,20 +1037,873 @@ using namespace std;
 //   return 0;
 // }
 
-int maxProfit(vector<int> &prices)
-{
-  int maxprofit = 0, bestbuy = prices[0];
+// int maxProfit(vector<int> &prices)
+// {
+//   int maxprofit = 0, bestbuy = prices[0];
 
-  for (int i = 0; i < prices.size(); i++)
+//   for (int i = 0; i < prices.size(); i++)
+//   {
+//     maxprofit = max(maxprofit, prices[i] - bestbuy);
+//     bestbuy = min(bestbuy, prices[i]);
+//   }
+//   return maxprofit;
+// }
+// int main()
+// {
+//   vector<int> prices = {7, 2, 5, 3, 6, 4};
+//   cout << "Profit : " << maxProfit(prices) << endl;
+//   return 0;
+
+//--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+// int binarySearch(vector<int> &nums, int target)
+// {
+//   int st = 0, end = nums.size() - 1;
+//   while (st <= end)
+//   {
+//     int mid = st + (end - st) / 2;
+//     if (nums[target] > nums[mid])
+//     {
+//       st = mid + 1;
+//     }
+//     else if (nums[target] < nums[mid])
+//     {
+//       end = mid - 1;
+//     }
+//     else
+//     {
+//       return mid;
+//     }
+//   }
+//   return -1;
+// }
+
+// int main()
+// {
+//   vector<int> nums = {1, 2, 3, 4, 5, 6, 7};
+//   int target = 5;
+//   int ans = binarySearch(nums, target);
+//   if (ans != -1)
+//   {
+//     cout << "Element found at index : " << ans << endl;
+//   }
+//   else
+//   {
+//     cout << "Element not found in the array" << endl;
+//   }
+// }
+
+//------------------------------------------------------------------------------Count Even or Odd-----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+// int main()
+// {
+//   int n = 5;
+//   int arr[] = {10, 3, 2, 19, 5};
+//   int evenCount = 0;
+//   int oddCount = 0;
+
+//   for (int i = 0; i < n; i++)
+//   {
+//     if (arr[i] % 2 == 0)
+//     {
+//       evenCount++;
+//     }
+//     else
+//     {
+//       oddCount++;
+//     }
+//   }
+//   cout << "Even count: " << evenCount << endl;
+//   cout << "Odd count: " << oddCount << endl;
+
+//   return 0;
+// }
+
+//----------------------------------------------------------------------------------- Revrse an array-----------------------
+
+// int main()
+// {
+//   int n = 5;
+//   int arr[n] = {1, 2, 3, 4, 5};
+//   int st = 0, end = n - 1;
+//   while (st < end)
+//   {
+//     swap(arr[st], arr[end]);
+//     st++;
+//     end--;
+//   }
+//   cout << "Reversed : ";
+//   for (int i = 0; i < n; i++)
+//   {
+//     cout << arr[i] << " ";
+//   }
+//   return 0;
+// }
+
+//--------------------------------------------------------------------------Copy one to another Arry------------------------
+
+// int main()
+// {
+//   int n = 5;
+//   int arr[n] = {2, 3, 4, 5, 6};
+//   int arr2[n];
+
+//   for (int i = 0; i < n; i++)
+//   {
+//     arr2[i] = arr[i];
+//     cout << arr2[i] << " ";
+//   }
+//   return 0;
+// }
+
+// Print elements at even indices-----------------------------------------------------------------------------------------------------------------
+
+// int main()
+// {
+//   int arr[] = {2, 3, 4, 5, 6};
+//   int n = 5;
+
+//   for (int i = 0; i < n; i++)
+//   {
+//     // if (i % 2 == 0)
+//     if (i % 2 != 0)
+//       cout << arr[i] << " ";
+//   }
+
+//   return 0;
+// }
+
+// Find second largest element------------------------------------------------------------------------------------------------------
+
+// int main()
+// {
+//   int arr[] = {12, 34, 15, 16, 23};
+//   int n = 5;
+
+//   int largest = INT_MIN;
+//   int SecLargest = INT_MIN;
+//   for (int i = 0; i < n; i++)
+//   {
+//     if (arr[i] > largest)
+//     {
+//       SecLargest = largest;
+//       largest = arr[i];
+//     }
+//     else if (arr[i] > SecLargest && arr[i] != largest)
+//     {
+//       SecLargest = arr[i];
+//     }
+//   }
+//   if (SecLargest == INT_MIN)
+//     cout << "No second largest element";
+//   else
+//     cout << "Second largest: " << SecLargest;
+
+//   return 0;
+// }
+
+//  Check if array is sorted-------------------------------------------------------------------------------------------------------------------
+
+// int main()
+// {
+//   int arr[] = {1, 2, 3, 4, 5};
+//   int n = 5;
+
+//   bool isShorted = true;
+//   for (int i = 0; i < n; i++)
+//   {
+//     if (arr[i] > arr[i + 1])
+//     {
+//       isShorted = false;
+//       break;
+//     }
+//   }
+
+//   if (isShorted)
+//     cout << "Array is sorted";
+//   else
+//     cout << "Array is not sorted";
+
+//   return 0;
+// }
+
+// Move all zeros to end----------------------------------------------------------------------------------------------------------------------
+
+// int main()
+// {
+//   int arr[] = {12, 12, 12, 23, 34};
+//   int n = 5;
+
+//   int j = 0;
+
+//   for (int i = 1; i < n; i++)
+//   {
+//     if (arr[i] != arr[j])
+//     {
+//       j++;
+//       arr[j] = arr[i];
+//     }
+//   }
+//   for (int i = 0; i <= j; i++)
+//   {
+//     cout << arr[i] << " ";
+//   }
+//   return 0;
+// }
+
+// Count frequency of each element---------------------------------------------------------------------------------------------------------------
+
+// int main()
+// {
+//   int arr[] = {1, 2, 2, 3, 4, 5, 5, 6, 5, 5};
+//   int n = 10;
+
+//   // map<int, int> freq;
+
+//   for (int i = 0; i < n; i++)
+//   {
+//     // freq[arr[i]]++;
+
+//     int count = 1;
+//     if (arr[i] == -1)
+//     {
+//       continue;
+//     }
+//     for (int j = i + 1; j < n; j++)
+//     {
+//       if (arr[j] == arr[i])
+//       {
+//         count++;
+//         arr[j] = -1;
+//       }
+//     }
+//     cout << arr[i] << " occurs " << count << " times" << endl;
+//   }
+
+//   // for (auto it : freq)
+//   // {
+//   //   cout << it.first << " occurs : " << it.second << endl;
+//   // }
+//   return 0;
+// }
+
+// Find missing number (1 to n)-------------------------------------------------------------------------------------------------------------------------
+// int main()
+// {
+//   int n = 5;
+//   int arr[] = {1, 2, 3, 5};
+
+//   int xor0 = 0;
+//   int xor1 = 0;
+
+//   for (int i = 0; i <= n; i++)
+//     xor0 ^= i;
+
+//   for (int i = 0; i < n - 1; i++)
+//     xor1 ^= arr[i];
+
+//   cout << "Missing num : " << (xor0 ^ xor1) << endl;
+//   return 0;
+// }
+
+// ----------------------------------------------------------------------------TWO SUM  ---------------------------------
+
+// vector<int> TwoSum(vector<int> &nums, int targ)
+// {
+//   int n = nums.size();
+//   vector<int> ans;
+//   unordered_map<int, int> m;
+
+//   for (int i = 0; i < n; i++)
+//   {
+//     int first = nums[i];
+//     int sec = targ - first;
+
+//     if (m.find(sec) != m.end())
+//     {
+//       ans.push_back(m[sec]);
+//       ans.push_back(i);
+//       break;
+//     }
+//     m[first] = i;
+//   }
+//   return ans;
+// }
+
+// int main()
+// {
+//   vector<int> nums = {2, 7, 11, 5};
+//   int targ = 18;
+
+//   vector<int> result = TwoSum(nums, targ);
+//   for (int i : result)
+//   {
+//     cout << i << " ";
+//   }
+//   return 0;
+// }
+
+//---------------------THREE SUM--------------------------
+
+// vector<vector<int>> ThreeSum(vector<int> &nums)
+// {
+//   sort(nums.begin(), nums.end());
+
+//   vector<vector<int>> ans;
+//   int n = nums.size();
+
+//   for (int i = 0; i < n; i++)
+//   {
+//     if (i > 0 && nums[i] == nums[i - 1])
+//       continue;
+
+//     int j = i + 1;
+//     int k = n - 1;
+
+//     while (j < k)
+//     {
+//       int sum = nums[i] + nums[j] + nums[k];
+
+//       if (sum < 0)
+//       {
+//         j++;
+//       }
+//       else if (sum > 0)
+//       {
+//         k--;
+//       }
+//       else
+//       {
+//         ans.push_back({nums[i], nums[j], nums[k]});
+
+//         j++;
+//         k--;
+
+//         while (j < k && nums[j] == nums[j - 1])
+//         {
+//           j++;
+//         }
+//       }
+//     }
+//   }
+//   return ans;
+// }
+
+// int main()
+// {
+//   vector<int> nums = {-1, 0, 1, 2, -1, -4};
+
+//   vector<vector<int>> result = ThreeSum(nums);
+
+//   for (auto triplet : result)
+//   {
+//     for (int i : triplet)
+//     {
+//       cout << i << " ";
+//     }
+//     cout << endl;
+//   }
+//   return 0;
+// }
+
+//-----------------MERGE SORT---------------------
+
+// void merge(vector<int> &arr, int st, int mid, int end)
+// {
+//   vector<int> ans;
+//   int i = st, j = mid + 1;
+
+//   while (i <= mid && j <= end)
+//   {
+//     if (arr[i] <= arr[j])
+//     {
+//       ans.push_back(arr[i]);
+//       i++;
+//     }
+//     else
+//     {
+//       ans.push_back(arr[j]);
+//       j++;
+//     }
+//   }
+//   while (i <= mid)
+//   {
+//     ans.push_back(arr[i]);
+//     i++;
+//   }
+//   while (j <= end)
+//   {
+//     ans.push_back(arr[j]);
+//     j++;
+//   }
+
+//   for (int idx = 0; idx < ans.size(); idx++)
+//   {
+//     arr[idx + st] = ans[idx];
+//   }
+// }
+
+// void mergeSort(vector<int> &arr, int st, int end)
+// {
+//   if (st < end)
+//   {
+//     int mid = st + (end - st) / 2;
+
+//     mergeSort(arr, st, mid);
+//     mergeSort(arr, mid + 1, end);
+
+//     merge(arr, st, mid, end);
+//   }
+// }
+
+// int main()
+// {
+//   vector<int> arr = {12, 31, 34, 8, 17};
+
+//   mergeSort(arr, 0, arr.size() - 1);
+//   cout << "Merge Sort Array : ";
+//   for (int val : arr)
+//   {
+//     cout << val << " ";
+//   }
+//   cout << endl;
+//   return 0;
+// }
+
+// ------------ REVERSE INTEGERS-----------------
+
+// int reverseInt(int x)
+// {
+//   int revNum = 0;
+//   while (x != 0)
+//   {
+//     int digit = x % 10;
+
+//     if (revNum > INT_MAX / 10 && revNum < INT_MIN / 10)
+//     {
+//       return 0;
+//     }
+
+//     revNum = revNum * 10 + digit;
+//     x = x / 10;
+//   }
+//   return revNum;
+// }
+// int main()
+// {
+//   int x = 231;
+//   cout << "Reverse Int : " << reverseInt(x) << endl;
+//   return 0;
+// }
+
+// int main()
+// {
+//   int arr[5] = {1, 2, 3, 4, 5};
+//   int n = 5;
+//   for (int i = 0; i < n; i++)
+//   {
+//     for (int j = i; j < n; j++)
+//     {
+//       for (int k = i; k <= j; k++)
+//       {
+//         cout << arr[k];
+//       }
+//       cout << " ";
+//     }
+//     cout << endl;
+//   }
+
+// brute force Approach-----------
+
+//   int maxSum = INT_MIN;
+//   for (int i = 0; i < n; i++)
+//   {
+//     int cSum = 0;
+//     for (int j = i; j < n; j++)
+//     {
+//       cSum += arr[j];
+//       maxSum = max(cSum, maxSum);
+//     }
+//   }
+//   cout << "Max Sum is : " << maxSum << endl;
+
+//   return 0;
+// }
+
+// vector<int> PairSum(vector<int> &nums, int targ)
+// {
+//   vector<int> ans;
+//   for (int i = 0; i < nums.size(); i++)
+//   {
+//     for (int j = i + 1; j < nums.size(); j++)
+//     {
+//       if (nums[i] + nums[j] == targ)
+//       {
+//         ans.push_back(i);
+//         ans.push_back(j);
+//         return ans;
+//       }
+//     }
+//   }
+// }
+// int main()
+// {
+//   vector<int> nums = {1, 2, 3, 4, 5};
+//   int targ = 9;
+//   vector<int> ans = PairSum(nums, targ);
+//   cout << ans[0] << " " << ans[1] << endl;
+//   return 0;
+// }
+
+// majority elemnts
+
+// int majorityElems(vector<int> &nums)
+// {
+//   int count = 0;
+//   int candicates;
+
+//   for (int num : nums)
+//   {
+//     if (count == 0)
+//       candicates = num;
+
+//     if (num == candicates)
+//     {
+
+//       count++;
+//     }
+//     else
+//     {
+//       count--;
+//     }
+//     return candicates;
+//   }
+// }
+// int main()
+// {
+//   vector<int> nums = {2, 2, 3, 3, 2, 2, 2};
+//   cout << majorityElems(nums);
+//   return 0;
+// }
+
+// Binary Expontiation....
+// double mypower(double x, int n)
+// {
+//   double ans = 1;
+//   long power = n;
+
+//   if (power < 0)
+//   {
+//     x = 1 / x;
+//     power = -power;
+//   }
+//   while (power > 0)
+//   {
+//     if (power % 2 == 1)
+//     {
+//       ans *= x;
+//     }
+//     power /= 2;
+//     x *= x;
+//   }
+//   return ans;
+// }
+// int main()
+// {
+//   double x = 3;
+//   long n = 2;
+//   cout << mypower(x, n) << endl;
+//   return 0;
+// }
+
+// int BinSearch(vector<int> &nums, int target)
+// {
+//   int st = 0;
+//   int end = nums.size() - 1;
+//   while (st <= end)
+//   {
+//     int mid = st + (end - st) / 2;
+
+//     if (target > nums[mid])
+//     {
+//       st = mid + 1;
+//     }
+//     else if (target < nums[mid])
+//     {
+//       end = mid - 1;
+//     }
+//     else
+//     {
+//       return mid;
+//     }
+//   }
+//   return -1;
+// }
+// int main()
+// {
+//   vector<int> nums = {1, 2, 3, 4, 5};
+//   int target = 4;
+//   cout << BinSearch(nums, target);
+//   return 0;
+// }
+
+// Bubble sort---
+
+// int BubleSort(int arr[], int n)
+// {
+//   for (int i = 0; i < n; i++)
+//   {
+//     for (int j = 0; j < n - i - 1; j++)
+//     {
+//       if (arr[j] > arr[j + 1])
+//       {
+//         swap(arr[j], arr[j + 1]);
+//       }
+//     }
+//   }
+// }
+
+// int main()
+// {
+//   int arr[] = {2, 4, 1, 5, 8, 6};
+//   int n = 6;
+//   BubleSort(arr, n);
+//   cout << "Bubble Short : ";
+//   for (int i = 0; i < n; i++)
+//   {
+//     cout << arr[i] << " ";
+//   }
+//   return 0;
+// }
+
+// Selection short----------
+
+// int selectionSort(int arr[], int n)
+// {
+//   for (int i = 0; i < n - 1; i++)
+//   {
+//     int smallIdx = i;
+//     for (int j = i + 1; j < n; j++)
+//     {
+//       if (arr[j] < arr[smallIdx])
+//       {
+//         smallIdx = j;
+//       }
+//     }
+//     swap(arr[i], arr[smallIdx]);
+//   }
+// }
+// int main()
+// {
+//   int arr[] = {1, 4, 3, 7, 2, 9};
+//   int n = 6;
+//   selectionSort(arr, n);
+//   for (int i = 0; i < n; i++)
+//   {
+//     cout << arr[i] << " ";
+//   }
+//   return 0;
+// }
+
+// insertion short-----------
+
+// int InsertionSort(int arr[], int n)
+// {
+//   for (int i = 0; i < n - 1; i++)
+//   {
+//     int key = arr[i];
+//     int j = i - 1;
+//     while (j >= 0 && arr[j] > key)
+//     {
+//       arr[j + 1] = arr[j];
+//       j--;
+//     }
+//     arr[j + 1] = key;
+//   }
+// }
+// int main()
+// {
+//   int arr[] = {2, 4, 5, 3, 1, 9};
+//   int n = 6;
+//   InsertionSort(arr, n);
+//   for (int i = 0; i < n; i++)
+//   {
+//     cout << arr[i] << " ";
+//   }
+//   return 0;
+// }
+
+// class Node
+// {
+// public:
+//   int data;
+//   Node *next;
+
+//   Node(int val)
+//   {
+//     data = val;
+//     next = NULL;
+//   }
+// };
+
+// int main()
+// {
+//   Node *head = new Node(1);
+//   head->next = new Node(2);
+//   head->next->next = new Node(4);
+//   head->next->next->next = new Node(5);
+
+//   Node *prev = head;
+//   Node *curr = head;
+
+//   while (curr != NULL && curr->next != NULL)
+//   {
+//     // Node *nextNode = curr->next;
+
+//     // curr->next = prev;
+
+//     // prev = curr;
+//     // curr = nextNode;
+
+//     prev = prev->next;
+//     curr = curr->next->next;
+//   }
+
+//   cout << "Middle  Data : " << prev->data;
+//   return 0;
+// }
+
+// class Stack
+// {
+//   vector<int> st;
+
+// public:
+//   void push(int val)
+//   {
+//     st.push_back(val);
+//   }
+
+//   void pop()
+//   {
+//     if (st.empty())
+//     {
+//       cout << "stack is empty" << endl;
+//     }
+//     else
+//     {
+//       st.pop_back();
+//     }
+//   }
+
+//   int top()
+//   {
+//     return st[st.size() - 1];
+//   }
+
+//   bool isEmpty()
+//   {
+//     return st.empty();
+//   }
+// };
+
+// int main()
+// {
+//   Stack s;
+//   s.push(1);
+//   s.push(2);
+//   s.push(3);
+
+//   while (!s.isEmpty())
+//   {
+//     cout << s.top() << endl;
+//     s.pop();
+//   }
+//   cout << endl;
+//   return 0;
+// }
+
+class Node
+{
+public:
+  int data;
+  Node *next;
+
+  Node(int val)
   {
-    maxprofit = max(maxprofit, prices[i] - bestbuy);
-    bestbuy = min(bestbuy, prices[i]);
+    data = val;
+    next = NULL;
   }
-  return maxprofit;
-}
+};
+
+class Queue
+{
+  Node *head;
+  Node *tail;
+
+public:
+  Queue()
+  {
+    head = tail = NULL;
+  }
+
+  void push(int data)
+  {
+    Node *newNode = new Node(data);
+    if (empty())
+    {
+      head = tail = newNode;
+    }
+    else
+    {
+      tail->next = newNode;
+      tail = newNode;
+    }
+  }
+
+  void pop()
+  {
+    if (empty())
+    {
+      cout << "Queue is empty" << endl;
+    }
+    else
+    {
+      Node *temp = head;
+      head = head->next;
+      delete temp;
+    }
+  }
+
+  int front()
+  {
+    if (empty())
+    {
+      cout << "Queue is empty" << endl;
+      return -1;
+    }
+    else
+    {
+      return head->data;
+    }
+  }
+
+  bool empty()
+  {
+    return head == NULL;
+  }
+};
+
 int main()
 {
-  vector<int> prices = {7, 2, 5, 3, 6, 4};
-  cout << "Profit : " << maxProfit(prices) << endl;
+  Queue q;
+  q.push(1);
+  q.push(2);
+  q.push(3);
+
+  while (!q.empty())
+  {
+    cout << q.front() << endl;
+    q.pop();
+  }
   return 0;
 }

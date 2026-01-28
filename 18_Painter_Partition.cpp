@@ -55,3 +55,9 @@ int main()
   cout << "Minimum time taken by painter : " << minTimeTOPaint(nums, n, m) << endl;
   return 0;
 }
+
+
+
+// for commiting on github-----
+//git pull origin main --rebase
+// git push origin main
